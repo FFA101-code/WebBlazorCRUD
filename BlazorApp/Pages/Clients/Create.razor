@@ -1,0 +1,76 @@
+@page "/clients/create"
+@using BlazorApp.Models
+@using Microsoft.AspNetCore.Components.Forms
+@inject HttpClient HttpClient
+@inject NavigationManager NavigationManager
+
+<h1 class="text-center mb-3">Create Client</h1>
+
+<EditForm Model="@client" OnValidSubmit="HandleCreate" class="mx-auto" style="max-width: 500px;">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+
+    <div class="mb-3">
+        <label class="form-label">First Name</label>
+        <InputText class="form-control" @bind-Value="client.FirstName" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Last Name</label>
+        <InputText class="form-control" @bind-Value="client.LastName" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Email</label>
+        <InputText class="form-control" @bind-Value="client.Email" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Phone</label>
+        <InputText class="form-control" @bind-Value="client.Phone" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Address</label>
+        <InputText class="form-control" @bind-Value="client.Address" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Status</label>
+        <InputText class="form-control" @bind-Value="client.status" />
+    </div>
+
+    @if (!string.IsNullOrEmpty(errorMessage))
+    {
+        <p class="text-danger">@errorMessage</p>
+    }
+
+    <button type="submit" class="btn btn-primary">Create</button>
+    <button type="button" class="btn btn-secondary" @onclick="Cancel">Cancel</button>
+</EditForm>
+
+@code {
+    private Client client = new();
+    private string? errorMessage;
+
+    private async Task HandleCreate()
+    {
+        errorMessage = null;
+
+        var response = await HttpClient.PostAsJsonAsync("https://localhost:7224/api/Clients", client);
+
+        if (response.IsSuccessStatusCode)
+        {
+            NavigationManager.NavigateTo("/clients");
+        }
+        else
+        {
+            errorMessage = "Failed to create client. Please check the details and try again.";
+        }
+    }
+
+    private void Cancel()
+    {
+        NavigationManager.NavigateTo("/clients");
+    }
+}

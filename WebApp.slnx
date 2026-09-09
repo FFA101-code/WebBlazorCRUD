@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Api/Api.csproj" />
+  <Project Path="BlazorApp/BlazorApp.csproj" Id="bc232a96-7c49-48c0-b3cc-e5c9392e9ced" />
+</Solution>

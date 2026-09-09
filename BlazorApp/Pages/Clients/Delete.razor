@@ -1,0 +1,79 @@
+@page "/clients/delete/{Id:int}"
+@using BlazorApp.Models
+@inject HttpClient HttpClient
+@inject NavigationManager NavigationManager
+
+<h1 class="text-center mb-3">Delete Client</h1>
+
+@if (client is null)
+{
+    <p><em>Loading...</em></p>
+}
+else
+{
+    <div class="mx-auto" style="max-width: 500px;">
+        <p>Are you sure you want to delete the following client?</p>
+
+        <dl class="row">
+            <dt class="col-sm-4">First Name</dt>
+            <dd class="col-sm-8">@client.FirstName</dd>
+
+            <dt class="col-sm-4">Last Name</dt>
+            <dd class="col-sm-8">@client.LastName</dd>
+
+            <dt class="col-sm-4">Email</dt>
+            <dd class="col-sm-8">@client.Email</dd>
+
+            <dt class="col-sm-4">Phone</dt>
+            <dd class="col-sm-8">@client.Phone</dd>
+
+            <dt class="col-sm-4">Address</dt>
+            <dd class="col-sm-8">@client.Address</dd>
+
+            <dt class="col-sm-4">Status</dt>
+            <dd class="col-sm-8">@client.status</dd>
+        </dl>
+
+        @if (!string.IsNullOrEmpty(errorMessage))
+        {
+            <p class="text-danger">@errorMessage</p>
+        }
+
+        <button type="button" class="btn btn-danger" @onclick="HandleDelete">Delete</button>
+        <button type="button" class="btn btn-secondary" @onclick="Cancel">Cancel</button>
+    </div>
+}
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+
+    private Client? client;
+    private string? errorMessage;
+
+    protected override async Task OnInitializedAsync()
+    {
+        client = await HttpClient.GetFromJsonAsync<Client>($"https://localhost:7224/api/Clients/{Id}");
+    }
+
+    private async Task HandleDelete()
+    {
+        errorMessage = null;
+
+        var response = await HttpClient.DeleteAsync($"https://localhost:7224/api/Clients/{Id}");
+
+        if (response.IsSuccessStatusCode)
+        {
+            NavigationManager.NavigateTo("/clients");
+        }
+        else
+        {
+            errorMessage = "Failed to delete client. Please try again.";
+        }
+    }
+
+    private void Cancel()
+    {
+        NavigationManager.NavigateTo("/clients");
+    }
+}
