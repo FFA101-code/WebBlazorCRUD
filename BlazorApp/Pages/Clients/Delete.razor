@@ -53,14 +53,14 @@ else
 
     protected override async Task OnInitializedAsync()
     {
-        client = await HttpClient.GetFromJsonAsync<Client>($"https://localhost:7224/api/Clients/{Id}");
+        client = await HttpClient.GetFromJsonAsync<Client>($"api/Clients/{Id}");
     }
 
     private async Task HandleDelete()
     {
         errorMessage = null;
 
-        var response = await HttpClient.DeleteAsync($"https://localhost:7224/api/Clients/{Id}");
+        var response = await HttpClient.DeleteAsync($"api/Clients/{Id}");
 
         if (response.IsSuccessStatusCode)
         {

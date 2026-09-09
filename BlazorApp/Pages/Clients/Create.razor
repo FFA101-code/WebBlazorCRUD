@@ -57,7 +57,7 @@
     {
         errorMessage = null;
 
-        var response = await HttpClient.PostAsJsonAsync("https://localhost:7224/api/Clients", client);
+        var response = await HttpClient.PostAsJsonAsync("api/Clients", client);
 
         if (response.IsSuccessStatusCode)
         {

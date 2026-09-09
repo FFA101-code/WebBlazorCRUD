@@ -57,8 +57,6 @@ else
 
     protected override async Task OnInitializedAsync()
     {
-        clients = await HttpClient.GetFromJsonAsync<List<Client>>(
-            "https://localhost:7224/api/Clients"
-        );
+        clients = await HttpClient.GetFromJsonAsync<List<Client>>("api/Clients");
     }
 }

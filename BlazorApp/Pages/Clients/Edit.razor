@@ -65,14 +65,14 @@ else
 
     protected override async Task OnInitializedAsync()
     {
-        client = await HttpClient.GetFromJsonAsync<Client>($"https://localhost:7224/api/Clients/{Id}");
+        client = await HttpClient.GetFromJsonAsync<Client>($"api/Clients/{Id}");
     }
 
     private async Task HandleEdit()
     {
         errorMessage = null;
 
-        var response = await HttpClient.PutAsJsonAsync($"https://localhost:7224/api/Clients/{Id}", client);
+        var response = await HttpClient.PutAsJsonAsync($"api/Clients/{Id}", client);
 
         if (response.IsSuccessStatusCode)
         {
