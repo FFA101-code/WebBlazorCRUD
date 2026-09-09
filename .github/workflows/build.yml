@@ -1,0 +1,35 @@
+name: Build Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-dotnet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Restore
+        run: dotnet restore WebApp.slnx
+
+      - name: Build
+        run: dotnet build WebApp.slnx --configuration Release --no-restore
+
+  build-docker-images:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build Api image
+        run: docker build -f Api/Dockerfile -t webapp-api:ci .
+
+      - name: Build BlazorApp image
+        run: docker build -f BlazorApp/Dockerfile -t webapp-blazorapp:ci .
