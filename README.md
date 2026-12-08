@@ -4,6 +4,8 @@ A small client management app: create, list, edit and delete clients. The front 
 WebAssembly, the back end is an ASP.NET Core Web API with Entity Framework Core and SQL Server.
 The whole stack runs with one Docker Compose command.
 
+![The client list in the Blazor WebAssembly app, with demo data](docs/clients.png)
+
 ## Tech stack
 
 | Part | Technology |
@@ -65,3 +67,7 @@ The Blazor app reads the API address from `BlazorApp/wwwroot/appsettings.json` (
 | `BlazorApp/` | Blazor WebAssembly app: pages under `Pages/Clients`, nginx config |
 | `docker-compose.yml` | SQL Server, API and Blazor app together |
 | `.github/workflows/build.yml` | Build check pipeline |
+
+## Licence
+
+[MIT](LICENSE)
