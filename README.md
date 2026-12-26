@@ -14,7 +14,7 @@ The whole stack runs with one Docker Compose command.
 | API | ASP.NET Core Web API (.NET 10) |
 | Data | Entity Framework Core 10, SQL Server 2022 |
 | Deployment | Dockerfiles for both apps, Docker Compose |
-| CI | GitHub Actions: builds the solution and both Docker images on every push and pull request |
+| CI | GitHub Actions: builds the solution, runs the tests and builds both Docker images on every push and pull request |
 
 ## Features
 

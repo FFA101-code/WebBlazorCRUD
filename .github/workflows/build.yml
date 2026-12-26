@@ -23,6 +23,9 @@ jobs:
       - name: Build
         run: dotnet build WebApp.slnx --configuration Release --no-restore
 
+      - name: Test
+        run: dotnet test WebApp.slnx --configuration Release --no-build
+
   build-docker-images:
     runs-on: ubuntu-latest
     steps:
