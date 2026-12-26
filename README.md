@@ -59,11 +59,20 @@ The Blazor app reads the API address from `BlazorApp/wwwroot/appsettings.json` (
 | PUT | `/api/clients/{id}` | Update a client |
 | DELETE | `/api/clients/{id}` | Delete a client |
 
+## Tests
+
+    dotnet test Api.Tests
+
+14 xUnit tests send real HTTP requests to the API, hosted in memory on a private SQLite database, so
+no SQL Server is needed. They cover all five endpoints: ordering, validation errors, unique emails on
+create and update, unknown ids, and the unique index in the database itself.
+
 ## Project structure
 
 | Path | Contents |
 | --- | --- |
 | `Api/` | Web API: `ClientsController`, models, `ApplicationDbContext`, migrations |
+| `Api.Tests/` | xUnit tests for the API |
 | `BlazorApp/` | Blazor WebAssembly app: pages under `Pages/Clients`, nginx config |
 | `docker-compose.yml` | SQL Server, API and Blazor app together |
 | `.github/workflows/build.yml` | Build check pipeline |
